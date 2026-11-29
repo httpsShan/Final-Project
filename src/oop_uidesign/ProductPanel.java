@@ -28,7 +28,7 @@ public class ProductPanel extends javax.swing.JPanel {
 
         jLabel1 = new javax.swing.JLabel();
 
-        setBackground(new java.awt.Color(239, 239, 233));
+        setBackground(new java.awt.Color(153, 153, 153));
         setPreferredSize(new java.awt.Dimension(700, 459));
 
         jLabel1.setBackground(new java.awt.Color(239, 239, 233));
