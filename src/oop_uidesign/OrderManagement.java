@@ -6,11 +6,11 @@ import java.awt.Color;
 public class OrderManagement extends javax.swing.JFrame {
 
     private final java.awt.Color paneClick = new java.awt.Color(34, 48, 48);
-
+    
     public OrderManagement() {
         initComponents();
-        initContentCards();
-        //add code for Store Logo
+        
+        //add code for Store Logo and another title then refractor change color pallete
         setTitle("Snack & Stack - Dashboard");
         setIconImage(new javax.swing.ImageIcon(getClass().getResource("/icons/Storelogo60x60.png")).getImage());
         
@@ -54,10 +54,10 @@ public class OrderManagement extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setSize(new java.awt.Dimension(1000, 600));
 
-        mainPanel.setBackground(new java.awt.Color(239, 239, 233));
+        mainPanel.setBackground(new java.awt.Color(153, 153, 153));
         mainPanel.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        mainPanel.setMinimumSize(new java.awt.Dimension(1000, 550));
-        mainPanel.setPreferredSize(new java.awt.Dimension(1000, 550));
+        mainPanel.setMinimumSize(new java.awt.Dimension(1000, 600));
+        mainPanel.setPreferredSize(new java.awt.Dimension(1000, 600));
         mainPanel.setLayout(null);
 
         topPanel.setBackground(new java.awt.Color(34, 48, 48));
@@ -65,7 +65,7 @@ public class OrderManagement extends javax.swing.JFrame {
 
         Title.setBackground(new java.awt.Color(25, 118, 210));
         Title.setFont(new java.awt.Font("Berlin Sans FB Demi", 1, 24)); // NOI18N
-        Title.setForeground(new java.awt.Color(255, 255, 255));
+        Title.setForeground(new java.awt.Color(187, 165, 143));
         Title.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         Title.setText("Snack & Stack");
 
@@ -78,11 +78,11 @@ public class OrderManagement extends javax.swing.JFrame {
         topPanelLayout.setHorizontalGroup(
             topPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(topPanelLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(15, 15, 15)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(Title, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(762, Short.MAX_VALUE))
+                .addContainerGap(753, Short.MAX_VALUE))
         );
         topPanelLayout.setVerticalGroup(
             topPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -90,7 +90,7 @@ public class OrderManagement extends javax.swing.JFrame {
                 .addGroup(topPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Title, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         mainPanel.add(topPanel);
@@ -238,7 +238,7 @@ public class OrderManagement extends javax.swing.JFrame {
                     .addGroup(sidepanelLayout.createSequentialGroup()
                         .addComponent(iconlogout, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnlogout, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnlogout, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         sidepanelLayout.setVerticalGroup(
@@ -252,8 +252,8 @@ public class OrderManagement extends javax.swing.JFrame {
                 .addComponent(btnorder, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(379, 379, 379)
                 .addGroup(sidepanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnlogout, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
-                    .addComponent(iconlogout, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(btnlogout, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(iconlogout, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)))
         );
 
         btnorder.getAccessibleContext().setAccessibleDescription("50");
@@ -269,8 +269,9 @@ public class OrderManagement extends javax.swing.JFrame {
         lbltitle.setBounds(210, 70, 230, 25);
 
         contentPanel.setBackground(new java.awt.Color(255, 255, 255));
+        contentPanel.setName(""); // NOI18N
 
-        jLabel8.setBackground(new java.awt.Color(239, 239, 233));
+        jLabel8.setBackground(new java.awt.Color(153, 153, 153));
         jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel8.setText("this is a dashboard panel");
@@ -285,9 +286,7 @@ public class OrderManagement extends javax.swing.JFrame {
         );
         contentPanelLayout.setVerticalGroup(
             contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(contentPanelLayout.createSequentialGroup()
-                .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, 504, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(jLabel8, javax.swing.GroupLayout.DEFAULT_SIZE, 510, Short.MAX_VALUE)
         );
 
         mainPanel.add(contentPanel);
