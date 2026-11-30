@@ -9,6 +9,7 @@ public class ProductManagement extends javax.swing.JFrame {
 
     public ProductManagement() {
         initComponents();
+        
 
         setTitle("Snack & Stack - Dashboard");
         java.net.URL iconUrl = getClass().getResource("/oop/pkgfinal/Icons/resources/Storelogo50x50 (1).png");
@@ -282,7 +283,7 @@ public class ProductManagement extends javax.swing.JFrame {
         labelDashboard.setForeground(new java.awt.Color(34, 48, 48));
         labelDashboard.setText("Dashboard");
         MainPanel.add(labelDashboard);
-        labelDashboard.setBounds(210, 60, 160, 25);
+        labelDashboard.setBounds(210, 60, 370, 25);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
