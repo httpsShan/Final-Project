@@ -36,15 +36,6 @@
       <Layout>
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
-<<<<<<< Updated upstream
-              <Component id="formPanel" alignment="0" max="32767" attributes="0"/>
-              <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace max="-2" attributes="0"/>
-                  <Component id="labelProductList" min="-2" pref="149" max="-2" attributes="0"/>
-                  <EmptySpace max="32767" attributes="0"/>
-              </Group>
-              <Component id="jScrollPane1" alignment="0" max="32767" attributes="0"/>
-=======
               <Group type="102" attributes="0">
                   <EmptySpace pref="33" max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
@@ -62,7 +53,6 @@
                       </Group>
                   </Group>
               </Group>
->>>>>>> Stashed changes
           </Group>
         </DimensionLayout>
         <DimensionLayout dim="1">
@@ -72,13 +62,8 @@
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="labelProductList" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
-<<<<<<< Updated upstream
-                  <Component id="jScrollPane1" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-=======
                   <Component id="jScrollPane1" min="-2" pref="250" max="-2" attributes="0"/>
                   <EmptySpace min="0" pref="189" max="32767" attributes="0"/>
->>>>>>> Stashed changes
               </Group>
           </Group>
         </DimensionLayout>
@@ -92,11 +77,7 @@
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo">
                 <TitledBorder title="ADD NEW PRODUCT">
-<<<<<<< Updated upstream
-                  <Font PropertyName="font" name="Segoe UI" size="24" style="1"/>
-=======
                   <Font PropertyName="font" name="Segoe UI" size="14" style="1"/>
->>>>>>> Stashed changes
                   <Color PropertyName="color" blue="8f" green="a5" red="bb" type="rgb"/>
                 </TitledBorder>
               </Border>
@@ -129,11 +110,7 @@
                               <Component id="btnCancel" min="-2" max="-2" attributes="0"/>
                           </Group>
                       </Group>
-<<<<<<< Updated upstream
-                      <EmptySpace pref="363" max="32767" attributes="0"/>
-=======
                       <EmptySpace pref="227" max="32767" attributes="0"/>
->>>>>>> Stashed changes
                   </Group>
               </Group>
             </DimensionLayout>
@@ -195,8 +172,6 @@
             </Component>
             <Component class="javax.swing.JButton" name="btnAdd">
               <Properties>
-<<<<<<< Updated upstream
-=======
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="8f" green="a5" red="bb" type="rgb"/>
                 </Property>
@@ -206,7 +181,6 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="0" green="0" red="0" type="rgb"/>
                 </Property>
->>>>>>> Stashed changes
                 <Property name="text" type="java.lang.String" value="+ ADD PRODUCT"/>
               </Properties>
               <Events>
@@ -215,8 +189,6 @@
             </Component>
             <Component class="javax.swing.JButton" name="btnCancel">
               <Properties>
-<<<<<<< Updated upstream
-=======
                 <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="8f" green="a5" red="bb" type="rgb"/>
                 </Property>
@@ -226,7 +198,6 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="0" green="0" red="0" type="rgb"/>
                 </Property>
->>>>>>> Stashed changes
                 <Property name="text" type="java.lang.String" value="CANCEL"/>
               </Properties>
               <Events>
@@ -248,10 +219,7 @@
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="30" green="30" red="22" type="rgb"/>
             </Property>
-<<<<<<< Updated upstream
-=======
             <Property name="verticalScrollBarPolicy" type="int" value="22"/>
->>>>>>> Stashed changes
           </Properties>
           <AuxValues>
             <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
@@ -270,21 +238,13 @@
                     <Column editable="false" title="Product Name" type="java.lang.Object"/>
                     <Column editable="false" title="Price" type="java.lang.Object"/>
                     <Column editable="false" title="Current Stock" type="java.lang.Object"/>
-<<<<<<< Updated upstream
-                    <Column editable="false" title="Start Qty" type="java.lang.Object"/>
-=======
                     <Column editable="false" title="Stock Qty" type="java.lang.Object"/>
->>>>>>> Stashed changes
                     <Column editable="false" title="Actions" type="java.lang.Object"/>
                   </Table>
                 </Property>
                 <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                   <TableColumnModel selectionModel="0">
-<<<<<<< Updated upstream
-                    <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
-=======
                     <Column maxWidth="60" minWidth="50" prefWidth="40" resizable="true">
->>>>>>> Stashed changes
                       <Title/>
                       <Editor/>
                       <Renderer/>
@@ -321,12 +281,9 @@
                   <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
                 </Property>
               </Properties>
-<<<<<<< Updated upstream
-=======
               <Events>
                 <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="tblProductsMouseClicked"/>
               </Events>
->>>>>>> Stashed changes
             </Component>
           </SubComponents>
         </Container>
