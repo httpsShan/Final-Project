@@ -14,6 +14,7 @@ public class ProductPanel extends javax.swing.JPanel {
      * Creates new form ProductPanel
      */
     public ProductPanel() {
+<<<<<<< Updated upstream
         
         initComponents();
         javax.swing.table.DefaultTableCellRenderer headerRenderer =
@@ -34,6 +35,35 @@ for (int i = 0; i < tblProducts.getColumnCount(); i++) {
     tblProducts.getColumnModel().getColumn(i).setHeaderRenderer(headerRenderer);
 }
 tblProducts.setRowHeight(28);
+=======
+
+        initComponents();
+
+        ((javax.swing.table.DefaultTableModel) tblProducts.getModel()).setRowCount(0);
+        
+        javax.swing.table.DefaultTableCellRenderer center
+                = new javax.swing.table.DefaultTableCellRenderer();
+        center.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        for (int i = 0; i < tblProducts.getColumnCount(); i++) {
+            tblProducts.getColumnModel().getColumn(i).setCellRenderer(center);
+        }
+        javax.swing.table.DefaultTableCellRenderer deleteRenderer = new javax.swing.table.DefaultTableCellRenderer();
+        deleteRenderer.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        deleteRenderer.setForeground(new java.awt.Color(255, 120, 120));
+
+        tblProducts.getColumnModel().getColumn(5).setCellRenderer(deleteRenderer);
+        tblProducts.setRowHeight(28);
+        tblProducts.setBackground(new java.awt.Color(34, 48, 48));
+        tblProducts.setForeground(java.awt.Color.WHITE);
+        tblProducts.setFillsViewportHeight(true);
+
+    }
+
+    public void addRow(int no, String name, double price, int stock, int startQty) {
+        javax.swing.table.DefaultTableModel model
+                = (javax.swing.table.DefaultTableModel) tblProducts.getModel();
+        model.addRow(new Object[]{no, name, String.format("%,.2f", price), stock, startQty, "Delete"});
+>>>>>>> Stashed changes
     }
 
     /**
@@ -60,7 +90,11 @@ tblProducts.setRowHeight(28);
         productPanel.setBackground(new java.awt.Color(153, 153, 153));
 
         formPanel.setBackground(new java.awt.Color(34, 48, 48));
+<<<<<<< Updated upstream
         formPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "ADD NEW PRODUCT", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 24), new java.awt.Color(187, 165, 143))); // NOI18N
+=======
+        formPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "ADD NEW PRODUCT", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(187, 165, 143))); // NOI18N
+>>>>>>> Stashed changes
         formPanel.setForeground(new java.awt.Color(153, 153, 153));
 
         productName.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
@@ -83,6 +117,12 @@ tblProducts.setRowHeight(28);
             }
         });
 
+<<<<<<< Updated upstream
+=======
+        btnAdd.setBackground(new java.awt.Color(187, 165, 143));
+        btnAdd.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnAdd.setForeground(new java.awt.Color(0, 0, 0));
+>>>>>>> Stashed changes
         btnAdd.setText("+ ADD PRODUCT");
         btnAdd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -90,6 +130,12 @@ tblProducts.setRowHeight(28);
             }
         });
 
+<<<<<<< Updated upstream
+=======
+        btnCancel.setBackground(new java.awt.Color(187, 165, 143));
+        btnCancel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnCancel.setForeground(new java.awt.Color(0, 0, 0));
+>>>>>>> Stashed changes
         btnCancel.setText("CANCEL");
         btnCancel.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -116,7 +162,11 @@ tblProducts.setRowHeight(28);
                         .addComponent(btnAdd)
                         .addGap(90, 90, 90)
                         .addComponent(btnCancel)))
+<<<<<<< Updated upstream
                 .addContainerGap(363, Short.MAX_VALUE))
+=======
+                .addContainerGap(227, Short.MAX_VALUE))
+>>>>>>> Stashed changes
         );
         formPanelLayout.setVerticalGroup(
             formPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -140,6 +190,10 @@ tblProducts.setRowHeight(28);
         labelProductList.setText("PRODUCT LIST");
 
         jScrollPane1.setBackground(new java.awt.Color(34, 48, 48));
+<<<<<<< Updated upstream
+=======
+        jScrollPane1.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+>>>>>>> Stashed changes
 
         tblProducts.setBackground(new java.awt.Color(34, 48, 48));
         tblProducts.setModel(new javax.swing.table.DefaultTableModel(
@@ -150,7 +204,11 @@ tblProducts.setRowHeight(28);
                 {null, null, null, null, null, null}
             },
             new String [] {
+<<<<<<< Updated upstream
                 "No.", "Product Name", "Price", "Current Stock", "Start Qty", "Actions"
+=======
+                "No.", "Product Name", "Price", "Current Stock", "Stock Qty", "Actions"
+>>>>>>> Stashed changes
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -162,18 +220,47 @@ tblProducts.setRowHeight(28);
             }
         });
         tblProducts.setFillsViewportHeight(true);
+<<<<<<< Updated upstream
         jScrollPane1.setViewportView(tblProducts);
+=======
+        tblProducts.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tblProductsMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tblProducts);
+        if (tblProducts.getColumnModel().getColumnCount() > 0) {
+            tblProducts.getColumnModel().getColumn(0).setMinWidth(50);
+            tblProducts.getColumnModel().getColumn(0).setPreferredWidth(40);
+            tblProducts.getColumnModel().getColumn(0).setMaxWidth(60);
+        }
+>>>>>>> Stashed changes
 
         javax.swing.GroupLayout productPanelLayout = new javax.swing.GroupLayout(productPanel);
         productPanel.setLayout(productPanelLayout);
         productPanelLayout.setHorizontalGroup(
             productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+<<<<<<< Updated upstream
             .addComponent(formPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(productPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(labelProductList, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addComponent(jScrollPane1)
+=======
+            .addGroup(productPanelLayout.createSequentialGroup()
+                .addContainerGap(33, Short.MAX_VALUE)
+                .addGroup(productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, productPanelLayout.createSequentialGroup()
+                        .addComponent(labelProductList, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(670, 670, 670))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, productPanelLayout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 692, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(128, 128, 128))
+                    .addGroup(productPanelLayout.createSequentialGroup()
+                        .addComponent(formPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())))
+>>>>>>> Stashed changes
         );
         productPanelLayout.setVerticalGroup(
             productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -182,8 +269,13 @@ tblProducts.setRowHeight(28);
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(labelProductList)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+<<<<<<< Updated upstream
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
+=======
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 189, Short.MAX_VALUE))
+>>>>>>> Stashed changes
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -203,17 +295,89 @@ tblProducts.setRowHeight(28);
     }//GEN-LAST:event_txtNameActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+<<<<<<< Updated upstream
         // TODO add your handling code here:
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
         // TODO add your handling code here:
+=======
+    try {
+    String name = txtName.getText().trim();
+    double price = Double.parseDouble(txtPrice.getText().trim());
+
+    if (name.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Enter a product name.");
+        return;
+    }
+    if (price < 0) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Price cannot be negative.");
+        return;
+    }
+
+    javax.swing.table.DefaultTableModel model =
+            (javax.swing.table.DefaultTableModel) tblProducts.getModel();
+
+    boolean found = false;
+    for (int i = 0; i < model.getRowCount(); i++) {
+        String existing = String.valueOf(model.getValueAt(i, 1));   // column 1 = Product Name
+        if (existing.equalsIgnoreCase(name)) {
+            int stock = Integer.parseInt(String.valueOf(model.getValueAt(i, 3)));  // column 3 = Current Stock
+            model.setValueAt(stock + 1, i, 3);
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        addRow(model.getRowCount() + 1, name, price, 1, 1);
+    }
+
+    txtName.setText("");
+    txtPrice.setText("");
+    txtName.requestFocus();
+} catch (NumberFormatException ex) {
+    javax.swing.JOptionPane.showMessageDialog(this, "Enter a valid price (numbers only).");
+}
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
+        txtName.setText("");
+        txtPrice.setText("");
+        txtName.requestFocus();
+>>>>>>> Stashed changes
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void txtPriceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPriceActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtPriceActionPerformed
 
+<<<<<<< Updated upstream
+=======
+    private void tblProductsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblProductsMouseClicked
+        int row = tblProducts.rowAtPoint(evt.getPoint());
+        int col = tblProducts.columnAtPoint(evt.getPoint());
+
+        if (row >= 0 && col == 5) {
+            String name = String.valueOf(tblProducts.getValueAt(row, 1));
+            int ok = javax.swing.JOptionPane.showConfirmDialog(this,
+                    "Delete \"" + name + "\"?", "Confirm Delete",
+                    javax.swing.JOptionPane.YES_NO_OPTION);
+
+            if (ok == javax.swing.JOptionPane.YES_OPTION) {
+                javax.swing.table.DefaultTableModel model
+                        = (javax.swing.table.DefaultTableModel) tblProducts.getModel();
+                model.removeRow(row);
+
+            
+                for (int i = 0; i < model.getRowCount(); i++) {
+                    model.setValueAt(i + 1, i, 0);
+                }
+            }
+        }
+    }//GEN-LAST:event_tblProductsMouseClicked
+
+>>>>>>> Stashed changes
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
