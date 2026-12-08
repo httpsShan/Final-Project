@@ -4,21 +4,19 @@
  */
 package oop_uidesign;
 
-/**
- *
- * @author shayn
- */
+
 public class ProductPanel_1 extends javax.swing.JPanel {
 
-    /**
-     * Creates new form ProductPanel
-     */
+
     public ProductPanel_1() {
 
         initComponents();
+        javax.swing.table.DefaultTableCellRenderer headerCenter = 
+                (javax.swing.table.DefaultTableCellRenderer) tblProducts.getTableHeader().getDefaultRenderer();
+        headerCenter.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         ((javax.swing.table.DefaultTableModel) tblProducts.getModel()).setRowCount(0);
-        
+
         javax.swing.table.DefaultTableCellRenderer center
                 = new javax.swing.table.DefaultTableCellRenderer();
         center.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -29,7 +27,11 @@ public class ProductPanel_1 extends javax.swing.JPanel {
         deleteRenderer.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         deleteRenderer.setForeground(new java.awt.Color(255, 120, 120));
 
+        SpinnerCell spinnerCell = new SpinnerCell();
+        tblProducts.getColumnModel().getColumn(4).setCellRenderer(spinnerCell);
+        tblProducts.getColumnModel().getColumn(4).setCellEditor(spinnerCell);
         tblProducts.getColumnModel().getColumn(5).setCellRenderer(deleteRenderer);
+
         tblProducts.setRowHeight(28);
         tblProducts.setBackground(new java.awt.Color(34, 48, 48));
         tblProducts.setForeground(java.awt.Color.WHITE);
@@ -41,6 +43,53 @@ public class ProductPanel_1 extends javax.swing.JPanel {
         javax.swing.table.DefaultTableModel model
                 = (javax.swing.table.DefaultTableModel) tblProducts.getModel();
         model.addRow(new Object[]{no, name, String.format("%,.2f", price), stock, startQty, "Delete"});
+    }
+
+    private class SpinnerCell extends javax.swing.AbstractCellEditor
+            implements javax.swing.table.TableCellRenderer, javax.swing.table.TableCellEditor {
+
+        private final javax.swing.JSpinner renderSpinner = makeSpinner();
+        private final javax.swing.JSpinner editSpinner = makeSpinner();
+        private boolean loading = false;
+
+        SpinnerCell() {
+            editSpinner.addChangeListener(e -> {
+                if (!loading) {
+                    fireEditingStopped();
+                }
+            });
+        }
+
+        private javax.swing.JSpinner makeSpinner() {
+            javax.swing.JSpinner s = new javax.swing.JSpinner(
+                    new javax.swing.SpinnerNumberModel(0, 0, 9999, 1));
+            s.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+            javax.swing.JSpinner.DefaultEditor ed = (javax.swing.JSpinner.DefaultEditor) s.getEditor();
+            ed.getTextField().setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+            ed.getTextField().setFont(ed.getTextField().getFont().deriveFont(java.awt.Font.BOLD));
+            return s;
+        }
+
+        @Override
+        public java.awt.Component getTableCellRendererComponent(javax.swing.JTable t,
+                Object v, boolean sel, boolean focus, int row, int col) {
+            renderSpinner.setValue(Integer.valueOf(String.valueOf(v)));
+            return renderSpinner;
+        }
+
+        @Override
+        public java.awt.Component getTableCellEditorComponent(javax.swing.JTable t,
+                Object v, boolean sel, int row, int col) {
+            loading = true;
+            editSpinner.setValue(Integer.valueOf(String.valueOf(v)));
+            loading = false;
+            return editSpinner;
+        }
+
+        @Override
+        public Object getCellEditorValue() {
+            return editSpinner.getValue();
+        }
     }
 
     /**
@@ -129,7 +178,7 @@ public class ProductPanel_1 extends javax.swing.JPanel {
                         .addComponent(btnAdd)
                         .addGap(90, 90, 90)
                         .addComponent(btnCancel)))
-                .addContainerGap(227, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         formPanelLayout.setVerticalGroup(
             formPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -149,7 +198,7 @@ public class ProductPanel_1 extends javax.swing.JPanel {
                 .addGap(22, 22, 22))
         );
 
-        labelProductList.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        labelProductList.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         labelProductList.setText("PRODUCT LIST");
 
         jScrollPane1.setBackground(new java.awt.Color(34, 48, 48));
@@ -161,6 +210,102 @@ public class ProductPanel_1 extends javax.swing.JPanel {
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
                 {null, null, null, null, null, null}
             },
             new String [] {
@@ -168,7 +313,7 @@ public class ProductPanel_1 extends javax.swing.JPanel {
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false
+                false, false, false, false, true, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -193,27 +338,23 @@ public class ProductPanel_1 extends javax.swing.JPanel {
         productPanelLayout.setHorizontalGroup(
             productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(productPanelLayout.createSequentialGroup()
-                .addGap(34, 34, 34)
-                .addGroup(productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, productPanelLayout.createSequentialGroup()
-                        .addComponent(labelProductList, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(579, 579, 579))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, productPanelLayout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 692, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(37, 37, 37))
-                    .addComponent(formPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(90, Short.MAX_VALUE))
+                .addGap(20, 20, 20)
+                .addGroup(productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 748, Short.MAX_VALUE)
+                    .addComponent(labelProductList, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(formPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(20, Short.MAX_VALUE))
         );
         productPanelLayout.setVerticalGroup(
             productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(productPanelLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(14, 14, 14)
                 .addComponent(formPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(labelProductList)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(183, Short.MAX_VALUE))
+                .addContainerGap(50, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -233,43 +374,43 @@ public class ProductPanel_1 extends javax.swing.JPanel {
     }//GEN-LAST:event_txtNameActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
-    try {
-    String name = txtName.getText().trim();
-    double price = Double.parseDouble(txtPrice.getText().trim());
+        try {
+            String name = txtName.getText().trim();
+            double price = Double.parseDouble(txtPrice.getText().trim());
 
-    if (name.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Enter a product name.");
-        return;
-    }
-    if (price < 0) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Price cannot be negative.");
-        return;
-    }
+            if (name.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Enter a product name.");
+                return;
+            }
+            if (price < 0) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Price cannot be negative.");
+                return;
+            }
 
-    javax.swing.table.DefaultTableModel model =
-            (javax.swing.table.DefaultTableModel) tblProducts.getModel();
+            javax.swing.table.DefaultTableModel model
+                    = (javax.swing.table.DefaultTableModel) tblProducts.getModel();
 
-    boolean found = false;
-    for (int i = 0; i < model.getRowCount(); i++) {
-        String existing = String.valueOf(model.getValueAt(i, 1));   // column 1 = Product Name
-        if (existing.equalsIgnoreCase(name)) {
-            int stock = Integer.parseInt(String.valueOf(model.getValueAt(i, 3)));  // column 3 = Current Stock
-            model.setValueAt(stock + 1, i, 3);
-            found = true;
-            break;
+            boolean found = false;
+            for (int i = 0; i < model.getRowCount(); i++) {
+                String existing = String.valueOf(model.getValueAt(i, 1));   
+                if (existing.equalsIgnoreCase(name)) {
+                    int stock = Integer.parseInt(String.valueOf(model.getValueAt(i, 3)));  
+                    model.setValueAt(stock + 1, i, 3);
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                addRow(model.getRowCount() + 1, name, price, 1, 1);
+            }
+
+            txtName.setText("");
+            txtPrice.setText("");
+            txtName.requestFocus();
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Enter a valid price (numbers only).");
         }
-    }
-
-    if (!found) {
-        addRow(model.getRowCount() + 1, name, price, 1, 1);
-    }
-
-    txtName.setText("");
-    txtPrice.setText("");
-    txtName.requestFocus();
-} catch (NumberFormatException ex) {
-    javax.swing.JOptionPane.showMessageDialog(this, "Enter a valid price (numbers only).");
-}
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
@@ -297,7 +438,6 @@ public class ProductPanel_1 extends javax.swing.JPanel {
                         = (javax.swing.table.DefaultTableModel) tblProducts.getModel();
                 model.removeRow(row);
 
-            
                 for (int i = 0; i < model.getRowCount(); i++) {
                     model.setValueAt(i + 1, i, 0);
                 }
