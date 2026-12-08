@@ -1,19 +1,11 @@
 package oop_uidesign;
 
-import javax.swing.JOptionPane;
-import javax.swing.table.DefaultTableModel;
-import java.util.ArrayList;
-import java.util.List;
-import Functions.Inventory;
-import Functions.OrderItem;
 import Functions.Product;
 import javax.swing.JOptionPane;
+import static javax.swing.JOptionPane.showMessageDialog;
 import javax.swing.table.DefaultTableModel;
-import java.util.ArrayList;
-import java.util.List;
 public class OrderPanel extends javax.swing.JPanel {
 
-private final List<OrderItem> items = new ArrayList<>();
 private Product currentProduct;
 private DefaultTableModel tableModel;
 
@@ -28,6 +20,9 @@ private DefaultTableModel tableModel;
         ((javax.swing.table.DefaultTableCellRenderer) tblOrder.getTableHeader()
         .getDefaultRenderer())
         .setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        
+        tblOrder.setModel(Functions.OrderCart.model);
+        
    
     }
     
@@ -60,9 +55,8 @@ private DefaultTableModel tableModel;
         pnlGrandTotal = new javax.swing.JPanel();
         lblGrandTotal = new javax.swing.JLabel();
         pnlAdjustment = new javax.swing.JPanel();
-        lblSearchProductName1 = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
-        txtFProductName = new javax.swing.JTextField();
+        txtProductName = new javax.swing.JTextField();
         lblQauntity = new javax.swing.JLabel();
         txtQty = new javax.swing.JTextField();
         txtCost = new javax.swing.JTextField();
@@ -383,41 +377,119 @@ private DefaultTableModel tableModel;
         tblOrder.setAutoCreateRowSorter(true);
         tblOrder.setBackground(new java.awt.Color(34, 48, 48));
         tblOrder.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        tblOrder.setForeground(new java.awt.Color(187, 165, 143));
+        tblOrder.setForeground(new java.awt.Color(255, 255, 255));
         tblOrder.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Product Name", "Unit price", "Quantity", "Total price"
+                "No.", "Product Name", "Unit price", "Quantity", "Total price"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.String.class, java.lang.Double.class, java.lang.Integer.class, java.lang.Double.class
+                java.lang.Integer.class, java.lang.String.class, java.lang.Double.class, java.lang.Integer.class, java.lang.Double.class
             };
             boolean[] canEdit = new boolean [] {
-                false, false, false, false
+                false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
@@ -429,6 +501,9 @@ private DefaultTableModel tableModel;
             }
         });
         tblOrder.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
+        tblOrder.setFillsViewportHeight(true);
+        tblOrder.setSelectionBackground(new java.awt.Color(0, 0, 0));
+        tblOrder.setSelectionForeground(new java.awt.Color(255, 255, 255));
         tblOrder.addInputMethodListener(new java.awt.event.InputMethodListener() {
             public void caretPositionChanged(java.awt.event.InputMethodEvent evt) {
             }
@@ -438,14 +513,14 @@ private DefaultTableModel tableModel;
         });
         tableLists.setViewportView(tblOrder);
         if (tblOrder.getColumnModel().getColumnCount() > 0) {
-            tblOrder.getColumnModel().getColumn(0).setPreferredWidth(250);
+            tblOrder.getColumnModel().getColumn(1).setPreferredWidth(250);
         }
 
         pnlGrandTotal.setBackground(new java.awt.Color(34, 48, 48));
         pnlGrandTotal.setBorder(javax.swing.BorderFactory.createEtchedBorder());
         pnlGrandTotal.setForeground(new java.awt.Color(187, 165, 143));
 
-        lblGrandTotal.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
+        lblGrandTotal.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
         lblGrandTotal.setForeground(new java.awt.Color(187, 165, 143));
         lblGrandTotal.setText("Grand Total");
 
@@ -467,12 +542,8 @@ private DefaultTableModel tableModel;
         );
 
         pnlAdjustment.setBackground(new java.awt.Color(34, 48, 48));
-        pnlAdjustment.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        pnlAdjustment.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Search Product", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 16), new java.awt.Color(187, 165, 143))); // NOI18N
         pnlAdjustment.setForeground(new java.awt.Color(187, 165, 143));
-
-        lblSearchProductName1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        lblSearchProductName1.setForeground(new java.awt.Color(187, 165, 143));
-        lblSearchProductName1.setText("Search Product ");
 
         txtSearch.setBackground(new java.awt.Color(255, 255, 255));
         txtSearch.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -483,9 +554,9 @@ private DefaultTableModel tableModel;
             }
         });
 
-        txtFProductName.setBackground(new java.awt.Color(255, 255, 255));
-        txtFProductName.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        txtFProductName.setForeground(new java.awt.Color(46, 63, 63));
+        txtProductName.setBackground(new java.awt.Color(255, 255, 255));
+        txtProductName.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        txtProductName.setForeground(new java.awt.Color(46, 63, 63));
 
         lblQauntity.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblQauntity.setForeground(new java.awt.Color(187, 165, 143));
@@ -535,50 +606,45 @@ private DefaultTableModel tableModel;
             pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlAdjustmentLayout.createSequentialGroup()
                 .addContainerGap()
+                .addGroup(pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(txtSearch, javax.swing.GroupLayout.DEFAULT_SIZE, 211, Short.MAX_VALUE)
+                    .addComponent(txtProductName))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlAdjustmentLayout.createSequentialGroup()
-                        .addGroup(pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtSearch, javax.swing.GroupLayout.DEFAULT_SIZE, 211, Short.MAX_VALUE)
-                            .addComponent(txtFProductName))
+                        .addComponent(lblQauntity)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtQty, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(24, 24, 24)
                         .addGroup(pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlAdjustmentLayout.createSequentialGroup()
-                                .addComponent(lblQauntity)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtQty, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(24, 24, 24)
-                                .addGroup(pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel1)
-                                    .addComponent(txtCost, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGap(27, 27, 27)
-                                .addGroup(pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtLineTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addComponent(lblSearchProductName1))
+                            .addComponent(jLabel1)
+                            .addComponent(txtCost, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(27, 27, 27)
+                        .addGroup(pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtLineTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlAdjustmentLayout.setVerticalGroup(
             pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlAdjustmentLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblSearchProductName1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
                 .addGroup(pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(jLabel2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlAdjustmentLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtFProductName, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtProductName, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblQauntity)
                     .addComponent(txtQty, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtCost, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtLineTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(21, 21, 21))
+                .addGap(32, 32, 32))
         );
 
         btnConfirm.setBackground(new java.awt.Color(34, 48, 48));
@@ -591,6 +657,7 @@ private DefaultTableModel tableModel;
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(187, 165, 143));
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel4.setText("Confirm Order");
 
         javax.swing.GroupLayout btnConfirmLayout = new javax.swing.GroupLayout(btnConfirm);
@@ -598,16 +665,13 @@ private DefaultTableModel tableModel;
         btnConfirmLayout.setHorizontalGroup(
             btnConfirmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(btnConfirmLayout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(jLabel4)
-                .addContainerGap(22, Short.MAX_VALUE))
+                .addContainerGap()
+                .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 130, Short.MAX_VALUE)
+                .addContainerGap())
         );
         btnConfirmLayout.setVerticalGroup(
             btnConfirmLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btnConfirmLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel4)
-                .addContainerGap())
+            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, 32, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -619,26 +683,24 @@ private DefaultTableModel tableModel;
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(tableLists, javax.swing.GroupLayout.PREFERRED_SIZE, 753, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(pnlGrandTotal, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(pnlAdjustment, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(pnlAdjustment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(btnConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(2, 2, 2)))
+                        .addComponent(btnConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(pnlGrandTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(27, 27, 27))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(14, 14, 14)
-                .addComponent(tableLists, javax.swing.GroupLayout.PREFERRED_SIZE, 233, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(tableLists, javax.swing.GroupLayout.PREFERRED_SIZE, 212, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pnlGrandTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(pnlAdjustment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(53, Short.MAX_VALUE))
+                    .addComponent(btnConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlAdjustment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(56, Short.MAX_VALUE))
         );
 
         getAccessibleContext().setAccessibleName("");
@@ -653,21 +715,22 @@ qtySelect.setValue(1);
     }//GEN-LAST:event_tblOrderInputMethodTextChanged
 
     private void btnSearchMouseClicked23(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSearchMouseClicked23
-         String key = txtSearch.getText().trim();
-    if (key.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Type a product name to search.");
+        String search = txtSearch.getText().trim();
+
+for (int i = 0; i < tblOrder.getRowCount(); i++) {
+    String name = tblOrder.getValueAt(i, 0).toString();
+
+    if (name.equalsIgnoreCase(search)) {
+        txtProductName.setText(name);
+        txtCost.setText(tblOrder.getValueAt(i, 1).toString());
+        txtQty.setText(tblOrder.getValueAt(i, 2).toString());
+        txtLineTotal.setText(tblOrder.getValueAt(i, 3).toString());
+        tblOrder.setRowSelectionInterval(i, i);
         return;
     }
-    Product p = Inventory.findByName(key);
-    if (p == null) {
-        JOptionPane.showMessageDialog(this, "Product not found.");
-        return;
-    }
-    currentProduct = p;
-    txtFProductName.setText(p.getName());
-    txtCost.setText(String.format("%.2f", p.getPrice()));
-    txtQty.setText("");
-    txtLineTotal.setText("");
+}
+
+javax.swing.JOptionPane.showMessageDialog(this, "Product not found.");
     }//GEN-LAST:event_btnSearchMouseClicked23
 
     private void txtQtyMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtQtyMouseClicked
@@ -680,17 +743,6 @@ qtySelect.setValue(1);
 
     private void btnSave6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSave6MouseClicked
        
-        int qty = (int) qtySelect.getValue();
-    QtyFrame.dispose();
-
-    if (currentProduct == null) return;
-    if (qty <= 0) {
-        JOptionPane.showMessageDialog(this, "Quantity must be at least 1.");
-        return;
-    }
-    txtQty.setText(String.valueOf(qty));
-    txtLineTotal.setText(String.format("%.2f", currentProduct.getPrice() * qty));
-    addToOrder(qty);
     }//GEN-LAST:event_btnSave6MouseClicked
 
     private void btnConfirmMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnConfirmMouseClicked
@@ -730,7 +782,6 @@ qtySelect.setValue(1);
     private javax.swing.JLabel lblOrderQty6;
     private javax.swing.JLabel lblProduct6;
     private javax.swing.JLabel lblQauntity;
-    private javax.swing.JLabel lblSearchProductName1;
     private javax.swing.JLabel lblTo;
     private javax.swing.JPanel pnlAdjustment;
     private javax.swing.JPanel pnlGoBack;
@@ -743,57 +794,10 @@ qtySelect.setValue(1);
     private javax.swing.JTextField textFieldDate;
     private javax.swing.JTextField textFieldDateFrom;
     private javax.swing.JTextField txtCost;
-    private javax.swing.JTextField txtFProductName;
     private javax.swing.JTextField txtLineTotal;
+    private javax.swing.JTextField txtProductName;
     private javax.swing.JTextField txtQty;
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
-    private void addToOrder(int qty) {
-    // same product already in the table: add to its quantity
-    for (int i = 0; i < items.size(); i++) {
-        OrderItem item = items.get(i);
-        if (item.getProduct() == currentProduct) {
-            if (item.getQuantity() + qty > currentProduct.getStock()) {
-                JOptionPane.showMessageDialog(this, "Not enough stock. Available: " + currentProduct.getStock());
-                return;
-            }
-            item.addQuantity(qty);
-            tableModel.setValueAt(item.getQuantity(), i, 2);
-            tableModel.setValueAt(item.getLineTotal(), i, 3);
-            updateGrandTotal();
-            currentProduct = null;
-            return;
-        }
-    }
 
-    if (qty > currentProduct.getStock()) {
-        JOptionPane.showMessageDialog(this, "Not enough stock. Available: " + currentProduct.getStock());
-        return;
-    }
-
-    OrderItem item = new OrderItem(currentProduct, qty);
-    items.add(item);
-    tableModel.addRow(new Object[]{
-        currentProduct.getName(),
-        currentProduct.getPrice(),
-        qty,
-        item.getLineTotal()
-    });
-    updateGrandTotal();
-    currentProduct = null;
-}
-
-// reads the "Total price" column from the JTable and adds it up
-private double getGrandTotal() {
-    double total = 0;
-    for (int row = 0; row < tblOrder.getRowCount(); row++) {
-        Object value = tblOrder.getValueAt(row, 3);
-        if (value != null) total += Double.parseDouble(value.toString());
-    }
-    return total;
-}
-
-private void updateGrandTotal() {
-    lblGrandTotal.setText(String.format("Grand Total: ₱%.2f", getGrandTotal()));
-}
 }

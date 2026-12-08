@@ -366,4 +366,5 @@ private void selectMenu(javax.swing.JPanel selected, String title ){
         contentPanel.repaint();
         
     }
+    public void openOrderPage() { btnOrderMouseClicked(null); }
 }
