@@ -1,4 +1,4 @@
-package Snackandstack;
+package oop_uidesign;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -53,7 +53,6 @@ public class CreateAccount extends javax.swing.JFrame {
         jLabel3.setText("");
         
     }
-
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -83,11 +82,11 @@ public class CreateAccount extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(82, 61, 52));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon("C:\\Users\\Althea M. Ruiz\\Downloads\\Logo 1.png")); // NOI18N
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/oop_uidesign/Icons for register/Logo 1.png"))); // NOI18N
         jLabel1.setText("Logo ");
 
         jLabel3.setForeground(new java.awt.Color(214, 198, 182));
-        jLabel3.setIcon(new javax.swing.ImageIcon("C:\\Users\\Althea M. Ruiz\\Downloads\\Logo 2.png")); // NOI18N
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/oop_uidesign/Icons for register/Logo 2.png"))); // NOI18N
         jLabel3.setText("Logo 2");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -100,8 +99,8 @@ public class CreateAccount extends javax.swing.JFrame {
                         .addGap(14, 14, 14)
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(114, 114, 114)
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(99, 99, 99)
+                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(14, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -162,7 +161,7 @@ public class CreateAccount extends javax.swing.JFrame {
 
         bcreate.setBackground(new java.awt.Color(82, 61, 52));
         bcreate.setFont(new java.awt.Font("Arial Black", 0, 15)); // NOI18N
-        bcreate.setForeground(new java.awt.Color(0, 0, 0));
+        bcreate.setForeground(new java.awt.Color(255, 255, 255));
         bcreate.setText("Create Account");
         bcreate.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -172,7 +171,7 @@ public class CreateAccount extends javax.swing.JFrame {
 
         bclear.setBackground(new java.awt.Color(82, 61, 52));
         bclear.setFont(new java.awt.Font("Arial Black", 0, 15)); // NOI18N
-        bclear.setForeground(new java.awt.Color(0, 0, 0));
+        bclear.setForeground(new java.awt.Color(255, 255, 255));
         bclear.setText("Clear all");
         bclear.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
