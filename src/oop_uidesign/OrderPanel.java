@@ -443,6 +443,7 @@ private DefaultTableModel tableModel;
 
         pnlGrandTotal.setBackground(new java.awt.Color(34, 48, 48));
         pnlGrandTotal.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        pnlGrandTotal.setForeground(new java.awt.Color(187, 165, 143));
 
         lblGrandTotal.setFont(new java.awt.Font("Segoe UI", 1, 15)); // NOI18N
         lblGrandTotal.setForeground(new java.awt.Color(187, 165, 143));
@@ -467,6 +468,7 @@ private DefaultTableModel tableModel;
 
         pnlAdjustment.setBackground(new java.awt.Color(34, 48, 48));
         pnlAdjustment.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        pnlAdjustment.setForeground(new java.awt.Color(187, 165, 143));
 
         lblSearchProductName1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblSearchProductName1.setForeground(new java.awt.Color(187, 165, 143));

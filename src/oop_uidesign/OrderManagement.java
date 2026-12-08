@@ -315,7 +315,7 @@ public class OrderManagement extends javax.swing.JFrame {
         btnDashboard.setBackground(pnldefault);
         btnProduct.setBackground(pnlClick);
         btnOrder.setBackground(pnldefault);
-        showPage(new ProductPanel());
+        showPage(new ProductPanel_1());
     }//GEN-LAST:event_btnProductMouseClicked
 
     private void btnOrderMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnOrderMouseClicked
