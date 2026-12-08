@@ -20,7 +20,7 @@ private DefaultTableModel tableModel;
     public OrderPanel() {
         initComponents();
         tableModel = (DefaultTableModel) tblOrder.getModel();
-tableModel.setRowCount(0);
+        tableModel.setRowCount(0);
         
         
         
