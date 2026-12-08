@@ -112,8 +112,9 @@ public class ProductPanel_1 extends javax.swing.JPanel {
         labelProductList = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblProducts = new javax.swing.JTable();
+        btnAddProduct2 = new javax.swing.JButton();
 
-        productPanel.setBackground(new java.awt.Color(153, 153, 153));
+        productPanel.setBackground(new java.awt.Color(46, 63, 63));
 
         formPanel.setBackground(new java.awt.Color(34, 48, 48));
         formPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "ADD NEW PRODUCT", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14), new java.awt.Color(187, 165, 143))); // NOI18N
@@ -333,16 +334,28 @@ public class ProductPanel_1 extends javax.swing.JPanel {
             tblProducts.getColumnModel().getColumn(0).setMaxWidth(60);
         }
 
+        btnAddProduct2.setBackground(new java.awt.Color(187, 165, 143));
+        btnAddProduct2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnAddProduct2.setForeground(new java.awt.Color(0, 0, 0));
+        btnAddProduct2.setText("Add Product");
+        btnAddProduct2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddProduct2ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout productPanelLayout = new javax.swing.GroupLayout(productPanel);
         productPanel.setLayout(productPanelLayout);
         productPanelLayout.setHorizontalGroup(
             productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(productPanelLayout.createSequentialGroup()
                 .addGap(20, 20, 20)
-                .addGroup(productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 748, Short.MAX_VALUE)
-                    .addComponent(labelProductList, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(formPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnAddProduct2, javax.swing.GroupLayout.PREFERRED_SIZE, 176, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 748, Short.MAX_VALUE)
+                        .addComponent(labelProductList, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(formPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap(20, Short.MAX_VALUE))
         );
         productPanelLayout.setVerticalGroup(
@@ -354,7 +367,9 @@ public class ProductPanel_1 extends javax.swing.JPanel {
                 .addComponent(labelProductList)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(50, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnAddProduct2)
+                .addContainerGap(17, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -445,9 +460,14 @@ public class ProductPanel_1 extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_tblProductsMouseClicked
 
+    private void btnAddProduct2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddProduct2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAddProduct2ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnAddProduct2;
     private javax.swing.JButton btnCancel;
     private javax.swing.JPanel formPanel;
     private javax.swing.JScrollPane jScrollPane1;
