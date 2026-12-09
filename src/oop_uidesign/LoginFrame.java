@@ -194,9 +194,7 @@ public class LoginFrame extends javax.swing.JFrame {
 
     private void jButton1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton1MouseClicked
         new OrderManagement().setVisible(true);
-        dispose();
-        Window w = SwingUtilities.getWindowAncestor(this);
-        SwingUtilities.getWindowAncestor(this).dispose();
+    dispose();
         
     }//GEN-LAST:event_jButton1MouseClicked
 

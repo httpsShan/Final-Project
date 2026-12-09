@@ -17,9 +17,9 @@ public class OrderManagement extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         
         setResizable(false);
-        btnOrder.setOpaque(true);
-        showPage(new OrderPanel());
-        btnOrder.setBackground(pnlClick);
+        btnDashboard.setOpaque(true);
+        btnDashboard.setBackground(pnlClick);
+        btnDashboardMouseClicked(null);
         
         
     }

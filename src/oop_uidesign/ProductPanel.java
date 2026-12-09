@@ -463,7 +463,22 @@ public class ProductPanel extends javax.swing.JPanel {
                 refreshTable();
             }
         }
-         if (tblProducts.isEditing()) tblProducts.getCellEditor().stopCellEditing();
+         
+    }//GEN-LAST:event_tblProductsMouseClicked
+
+    private void btnAddProduct2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddProduct2ActionPerformed
+        int ok = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Clear all products from the list?", "ADD PRODUCT TO ORDER",
+                javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (ok == javax.swing.JOptionPane.YES_OPTION) {
+            while (products.size() > 0) {
+                products.remove(products.get(0));
+            }
+            ProductFile.save(products);
+            refreshTable();
+        }
+        if (tblProducts.isEditing()) tblProducts.getCellEditor().stopCellEditing();
 
     Functions.OrderCart.model.setRowCount(0);
 
@@ -485,20 +500,6 @@ public class ProductPanel extends javax.swing.JPanel {
     }
     
     ((OrderManagement) SwingUtilities.getWindowAncestor(this)).openOrderPage();
-    }//GEN-LAST:event_tblProductsMouseClicked
-
-    private void btnAddProduct2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddProduct2ActionPerformed
-        int ok = javax.swing.JOptionPane.showConfirmDialog(this,
-                "Clear all products from the list?", "ADD PRODUCT TO ORDER",
-                javax.swing.JOptionPane.YES_NO_OPTION);
-
-        if (ok == javax.swing.JOptionPane.YES_OPTION) {
-            while (products.size() > 0) {
-                products.remove(products.get(0));
-            }
-            ProductFile.save(products);
-            refreshTable();
-        }
     }//GEN-LAST:event_btnAddProduct2ActionPerformed
 
 
