@@ -3,6 +3,7 @@ package oop_uidesign;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.SwingUtilities;
+import FunctionsProduct.*;
 
 public class ProductPanel_1 extends javax.swing.JPanel {
 
