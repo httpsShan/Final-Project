@@ -10,7 +10,7 @@ import FunctionsProduct.*;
 
 public class ProductPanel extends javax.swing.JPanel {
 
-    // the products are stored in our own linked list
+   
     private final ProductList products = new ProductList();
 
     public ProductPanel() {
@@ -20,7 +20,7 @@ public class ProductPanel extends javax.swing.JPanel {
         refreshTable();
     }
 
-    // ----- table look (colors, alignment) -----
+    
     private void setupTable() {
         javax.swing.table.DefaultTableCellRenderer headerCenter
                 = (javax.swing.table.DefaultTableCellRenderer) tblProducts.getTableHeader().getDefaultRenderer();
@@ -49,7 +49,7 @@ public class ProductPanel extends javax.swing.JPanel {
         tblProducts.setFillsViewportHeight(true);
     }
 
-    // ----- show the linked list in the table -----
+
     private void refreshTable() {
         if (tblProducts.isEditing()) {
             tblProducts.getCellEditor().cancelCellEditing();
@@ -72,7 +72,6 @@ public class ProductPanel extends javax.swing.JPanel {
         txtName.requestFocus();
     }
 
-    // ----- Stock Qty arrows -----
     private class SpinnerCell extends javax.swing.AbstractCellEditor
             implements javax.swing.table.TableCellRenderer, javax.swing.table.TableCellEditor {
 
@@ -428,9 +427,9 @@ public class ProductPanel extends javax.swing.JPanel {
                 return;
             }
 
-            Product p = products.find(name);      // search the linked list
+            Product p = products.find(name);      
             if (p != null) {
-                p.setStock(p.getStock() + 1);     // already there: add stock
+                p.setStock(p.getStock() + 1);     
             } else {
                 products.add(new Product(name, price));
             }
