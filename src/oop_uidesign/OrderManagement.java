@@ -236,7 +236,7 @@ public class OrderManagement extends javax.swing.JFrame {
                     .addComponent(btnDashboard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnProduct, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnOrder, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(8, Short.MAX_VALUE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
         sidePanelLayout.setVerticalGroup(
             sidePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -255,7 +255,7 @@ public class OrderManagement extends javax.swing.JFrame {
         );
 
         mainPanel.add(sidePanel);
-        sidePanel.setBounds(0, 80, 200, 520);
+        sidePanel.setBounds(0, 80, 220, 520);
 
         contentPanel.setBackground(new java.awt.Color(46, 63, 63));
         contentPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
@@ -264,7 +264,7 @@ public class OrderManagement extends javax.swing.JFrame {
         contentPanel.setLayout(contentPanelLayout);
         contentPanelLayout.setHorizontalGroup(
             contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 798, Short.MAX_VALUE)
+            .addGap(0, 778, Short.MAX_VALUE)
         );
         contentPanelLayout.setVerticalGroup(
             contentPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -272,7 +272,7 @@ public class OrderManagement extends javax.swing.JFrame {
         );
 
         mainPanel.add(contentPanel);
-        contentPanel.setBounds(200, 120, 800, 480);
+        contentPanel.setBounds(220, 120, 780, 480);
 
         lblContentTitle.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblContentTitle.setForeground(new java.awt.Color(187, 165, 143));

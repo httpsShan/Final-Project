@@ -4,29 +4,29 @@ import Functions.Product;
 import javax.swing.JOptionPane;
 import static javax.swing.JOptionPane.showMessageDialog;
 import javax.swing.table.DefaultTableModel;
+
 public class OrderPanel extends javax.swing.JPanel {
 
-private Product currentProduct;
-private DefaultTableModel tableModel;
+    private Product currentProduct;
+    private DefaultTableModel tableModel;
 
     public OrderPanel() {
         initComponents();
         tableModel = (DefaultTableModel) tblOrder.getModel();
         tableModel.setRowCount(0);
-        
-        
-        
+
         //move the title in the table into the center 
         ((javax.swing.table.DefaultTableCellRenderer) tblOrder.getTableHeader()
-        .getDefaultRenderer())
-        .setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        
-        tblOrder.setModel(Functions.OrderCart.model);
-        
-   
+                .getDefaultRenderer())
+                .setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+
+        tableModel = Functions.OrderCart.model;
+        tblOrder.setModel(tableModel);
+        tableModel.addTableModelListener(e -> updateGrandTotal());
+        updateGrandTotal();
+
     }
-    
-    
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -90,6 +90,11 @@ private DefaultTableModel tableModel;
         btnSave6.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 btnSave6MouseClicked(evt);
+            }
+        });
+        btnSave6.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSave6ActionPerformed(evt);
             }
         });
 
@@ -530,13 +535,13 @@ private DefaultTableModel tableModel;
             pnlGrandTotalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlGrandTotalLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblGrandTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(lblGrandTotal, javax.swing.GroupLayout.DEFAULT_SIZE, 208, Short.MAX_VALUE)
+                .addContainerGap())
         );
         pnlGrandTotalLayout.setVerticalGroup(
             pnlGrandTotalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlGrandTotalLayout.createSequentialGroup()
-                .addContainerGap(17, Short.MAX_VALUE)
+                .addContainerGap(15, Short.MAX_VALUE)
                 .addComponent(lblGrandTotal)
                 .addContainerGap())
         );
@@ -548,11 +553,6 @@ private DefaultTableModel tableModel;
         txtSearch.setBackground(new java.awt.Color(255, 255, 255));
         txtSearch.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         txtSearch.setForeground(new java.awt.Color(46, 63, 63));
-        txtSearch.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                txtSearchActionPerformed(evt);
-            }
-        });
 
         txtProductName.setBackground(new java.awt.Color(255, 255, 255));
         txtProductName.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -686,7 +686,7 @@ private DefaultTableModel tableModel;
                         .addComponent(pnlAdjustment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(btnConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(pnlGrandTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(pnlGrandTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(27, 27, 27))
         );
         layout.setVerticalGroup(
@@ -700,49 +700,74 @@ private DefaultTableModel tableModel;
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(btnConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(pnlAdjustment, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(56, Short.MAX_VALUE))
+                .addContainerGap(58, Short.MAX_VALUE))
         );
 
         getAccessibleContext().setAccessibleName("");
     }// </editor-fold>//GEN-END:initComponents
 
     private void tblOrderInputMethodTextChanged(java.awt.event.InputMethodEvent evt) {//GEN-FIRST:event_tblOrderInputMethodTextChanged
-       if (currentProduct == null) {
-    JOptionPane.showMessageDialog(this, "Search for a product first.");
-    return;
-}
-qtySelect.setValue(1);
+        if (currentProduct == null) {
+            JOptionPane.showMessageDialog(this, "Search for a product first.");
+            return;
+        }
+        qtySelect.setValue(1);
     }//GEN-LAST:event_tblOrderInputMethodTextChanged
 
     private void btnSearchMouseClicked23(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSearchMouseClicked23
         String search = txtSearch.getText().trim();
 
-for (int i = 0; i < tblOrder.getRowCount(); i++) {
-    String name = tblOrder.getValueAt(i, 0).toString();
+        for (int i = 0; i < tblOrder.getRowCount(); i++) {
+            String name = tblOrder.getValueAt(i, 0).toString();
 
-    if (name.equalsIgnoreCase(search)) {
-        txtProductName.setText(name);
-        txtCost.setText(tblOrder.getValueAt(i, 1).toString());
-        txtQty.setText(tblOrder.getValueAt(i, 2).toString());
-        txtLineTotal.setText(tblOrder.getValueAt(i, 3).toString());
-        tblOrder.setRowSelectionInterval(i, i);
-        return;
-    }
-}
+            if (name.equalsIgnoreCase(search)) {
+                txtProductName.setText(name);
+                txtCost.setText(tblOrder.getValueAt(i, 1).toString());
+                txtQty.setText(tblOrder.getValueAt(i, 2).toString());
+                txtLineTotal.setText(tblOrder.getValueAt(i, 3).toString());
+                tblOrder.setRowSelectionInterval(i, i);
+                return;
+            }
+        }
 
-javax.swing.JOptionPane.showMessageDialog(this, "Product not found.");
+        javax.swing.JOptionPane.showMessageDialog(this, "Product not found.");
     }//GEN-LAST:event_btnSearchMouseClicked23
 
     private void txtQtyMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtQtyMouseClicked
-       QtyFrame.setSize(172, 158);
-       QtyFrame.setLocationRelativeTo(null);
-       QtyFrame.setAlwaysOnTop(true);
-       QtyFrame.setVisible(true);
-       QtyFrame.setResizable(false);
+        QtyFrame.setSize(172, 158);
+        QtyFrame.setLocationRelativeTo(null);
+        QtyFrame.setAlwaysOnTop(true);
+        QtyFrame.setVisible(true);
+        QtyFrame.setResizable(false);
     }//GEN-LAST:event_txtQtyMouseClicked
 
     private void btnSave6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSave6MouseClicked
-       
+        String name = txtProductName.getText().trim();
+        String qtyText = txtQty.getText().trim();
+
+        if (!qtyText.matches("[1-9]\\d{0,5}")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Enter a valid quantity.");
+            return;
+        }
+
+        int qty = Integer.parseInt(qtyText);
+
+        for (int i = 0; i < tblOrder.getRowCount(); i++) {
+            if (tblOrder.getValueAt(i, 0).toString().equalsIgnoreCase(name)) {
+                double cost = Double.parseDouble(tblOrder.getValueAt(i, 1).toString());
+                double lineTotal = cost * qty;
+
+                txtCost.setText(String.valueOf(cost));
+                txtLineTotal.setText(String.valueOf(lineTotal));
+
+                tblOrder.setValueAt(qty, i, 2);        // Quantity
+                tblOrder.setValueAt(lineTotal, i, 3);  // Total price
+            }
+            return;
+
+        }
+
+        javax.swing.JOptionPane.showMessageDialog(this, "Search for a product first.");
     }//GEN-LAST:event_btnSave6MouseClicked
 
     private void btnConfirmMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnConfirmMouseClicked
@@ -757,9 +782,30 @@ javax.swing.JOptionPane.showMessageDialog(this, "Product not found.");
         OrderAnalog.dispose();
     }//GEN-LAST:event_btnGobackMouseClicked
 
-    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtSearchActionPerformed
+    private void btnSave6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSave6ActionPerformed
+        String name = txtProductName.getText().trim();
+        int qty = ((Number) qtySelect.getValue()).intValue();
+
+        for (int i = 0; i < tblOrder.getRowCount(); i++) {
+            if (qty > 0 && tblOrder.getValueAt(i, 0).toString().equalsIgnoreCase(name)) {
+                double cost = Double.parseDouble(tblOrder.getValueAt(i, 1).toString());
+
+                tblOrder.setValueAt(qty, i, 2);          // Quantity
+                tblOrder.setValueAt(cost * qty, i, 3);   // Total price
+
+                txtQty.setText(String.valueOf(qty));
+                txtCost.setText(String.valueOf(cost));
+                txtLineTotal.setText(String.valueOf(cost * qty));
+
+                QtyFrame.dispose();
+                return;
+            }
+        }
+
+        javax.swing.JOptionPane.showMessageDialog(QtyFrame,
+                "Search a product and choose a quantity first.");
+
+    }//GEN-LAST:event_btnSave6ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -800,4 +846,16 @@ javax.swing.JOptionPane.showMessageDialog(this, "Product not found.");
     private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
 
+    private void updateGrandTotal() {
+        double total = 0;
+
+        for (int i = 0; i < tblOrder.getRowCount(); i++) {
+            Object value = tblOrder.getValueAt(i, 3);   // Total price column
+            if (value != null) {
+                total += Double.parseDouble(value.toString());
+            }
+        }
+
+        lblGrandTotal.setText(String.format("Grand Total: ₱%.2f", total));
+    }
 }

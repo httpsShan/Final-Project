@@ -46,7 +46,7 @@
                           <Component id="formPanel" alignment="0" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
-                  <EmptySpace pref="34" max="32767" attributes="0"/>
+                  <EmptySpace pref="26" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -236,7 +236,7 @@
                     <Column editable="false" title="Product Name" type="java.lang.Object"/>
                     <Column editable="false" title="Price" type="java.lang.Object"/>
                     <Column editable="false" title="Current Stock" type="java.lang.Object"/>
-                    <Column editable="true" title="Stock Qty" type="java.lang.Object"/>
+                    <Column editable="false" title="Stock Qty" type="java.lang.Object"/>
                     <Column editable="false" title="Actions" type="java.lang.Object"/>
                   </Table>
                 </Property>

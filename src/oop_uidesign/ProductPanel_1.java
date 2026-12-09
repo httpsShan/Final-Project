@@ -313,7 +313,7 @@ public class ProductPanel_1 extends javax.swing.JPanel {
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, true, false
+                false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -355,7 +355,7 @@ public class ProductPanel_1 extends javax.swing.JPanel {
                         .addComponent(jScrollPane1)
                         .addComponent(labelProductList, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(formPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(34, Short.MAX_VALUE))
+                .addContainerGap(26, Short.MAX_VALUE))
         );
         productPanelLayout.setVerticalGroup(
             productPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -460,15 +460,28 @@ public class ProductPanel_1 extends javax.swing.JPanel {
     }//GEN-LAST:event_tblProductsMouseClicked
 
     private void btnAddProduct2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddProduct2ActionPerformed
-        Functions.OrderCart.model.setRowCount(0);
-        
-        for(int i = 0; i < tblProducts.getRowCount(); i++){
-            Object name = tblProducts.getValueAt(i, 1);
-            double price = Double.parseDouble(tblProducts.getValueAt(i, 2).toString());
-            Functions.OrderCart.model.addRow(new Object[]{name, price, 1, price});
-            
-            ((OrderManagement) SwingUtilities.getWindowAncestor(this)).openOrderPage();
-        }
+         if (tblProducts.isEditing()) tblProducts.getCellEditor().stopCellEditing();
+
+    Functions.OrderCart.model.setRowCount(0);
+
+    for (int i = 0; i < tblProducts.getRowCount(); i++) {
+        String name = String.valueOf(tblProducts.getValueAt(i, 1));
+        String qtyText = String.valueOf(tblProducts.getValueAt(i, 4)).trim();
+
+        if (!qtyText.matches("[1-9]\\d{0,5}")) continue;   // skip blank or 0
+
+        double price = Double.parseDouble(String.valueOf(tblProducts.getValueAt(i, 2)));
+        int qty = Integer.parseInt(qtyText);
+
+        Functions.OrderCart.model.addRow(new Object[]{name, price, qty, price * qty});
+    }
+
+    if (Functions.OrderCart.model.getRowCount() == 0) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Enter a Stock Qty first.");
+        return;
+    }
+
+    ((OrderManagement) SwingUtilities.getWindowAncestor(this)).openOrderPage();
     }//GEN-LAST:event_btnAddProduct2ActionPerformed
 
 
