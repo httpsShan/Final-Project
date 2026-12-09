@@ -2,6 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
+
 package oop.pkgfinal;
 
 
@@ -11,6 +12,8 @@ public class ProductPanel extends javax.swing.JPanel {
     public ProductPanel() {
 
         initComponents();
+        
+        
         javax.swing.table.DefaultTableCellRenderer headerCenter = 
                 (javax.swing.table.DefaultTableCellRenderer) tblProducts.getTableHeader().getDefaultRenderer();
         headerCenter.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -43,7 +46,8 @@ public class ProductPanel extends javax.swing.JPanel {
         javax.swing.table.DefaultTableModel model
                 = (javax.swing.table.DefaultTableModel) tblProducts.getModel();
         model.addRow(new Object[]{no, name, String.format("%,.2f", price), stock, startQty, "Delete"});
-    }
+    
+}
 
     private class SpinnerCell extends javax.swing.AbstractCellEditor
             implements javax.swing.table.TableCellRenderer, javax.swing.table.TableCellEditor {
