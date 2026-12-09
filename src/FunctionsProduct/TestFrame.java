@@ -5,7 +5,7 @@ public class TestFrame extends javax.swing.JFrame {
     public TestFrame() {
         setTitle("Product Panel Test");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        add(new ProductPanel());
+        add(new oop_uidesign.ProductPanel_1());
         setSize(1000, 650);
         setLocationRelativeTo(null);
     }
