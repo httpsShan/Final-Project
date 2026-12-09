@@ -2,7 +2,6 @@ package oop_uidesign;
 
 import Functions.Product;
 import javax.swing.JOptionPane;
-import static javax.swing.JOptionPane.showMessageDialog;
 import javax.swing.table.DefaultTableModel;
 
 public class OrderPanel extends javax.swing.JPanel {

@@ -1,5 +1,7 @@
 package oop_uidesign;
 
+import FunctionsProduct.*;
+
 public class OrderManagement extends javax.swing.JFrame {
 
     private final java.awt.Color pnlClick = new java.awt.Color(9,48,48);
@@ -304,6 +306,7 @@ public class OrderManagement extends javax.swing.JFrame {
 
     private void btnDashboardMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDashboardMouseClicked
         lblContentTitle.setText("Dashboard");
+        
         btnDashboard.setBackground(pnlClick);
         btnProduct.setBackground(pnldefault);
         btnOrder.setBackground(pnldefault);
@@ -315,7 +318,7 @@ public class OrderManagement extends javax.swing.JFrame {
         btnDashboard.setBackground(pnldefault);
         btnProduct.setBackground(pnlClick);
         btnOrder.setBackground(pnldefault);
-        showPage(new ProductPanel_1());
+        showPage(new ProductPanel());
     }//GEN-LAST:event_btnProductMouseClicked
 
     private void btnOrderMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnOrderMouseClicked
