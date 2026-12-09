@@ -2,6 +2,8 @@ package oop_uidesign;
 
 import javax.swing.*;
 import java.util.ArrayList;
+import java.io.FileWriter;
+import java.io.IOException;
 
 class User {
     private String email;
@@ -27,8 +29,13 @@ class UserDataStore {
 
     public static void addUser(User user) {
         userList.add(user);
+    
+    try (FileWriter writer = new FileWriter("users.txt", true)) {
+        writer.write(user.getEmail() + "," + user.getUsername() + "," + user.getPassword() + "\n");
+    } catch (IOException e) {
+        System.out.println("Could not save the account.");
     }
-
+}
     public static boolean isUsernameTaken(String username) {
         for (User u : userList) {
             if (u.getUsername().equalsIgnoreCase(username)) {
