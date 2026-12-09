@@ -1,16 +1,17 @@
 package oop_uidesign;
 
-import Functions.Product;
+import Functions.OrderList;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
 public class OrderPanel extends javax.swing.JPanel {
 
-    private Product currentProduct;
+    private OrderList currentProduct;
     private DefaultTableModel tableModel;
 
     public OrderPanel() {
         initComponents();
+        tblHistory.setModel(Functions.HistoryStore.model);
         tableModel = (DefaultTableModel) tblOrder.getModel();
         tableModel.setRowCount(0);
 
@@ -40,15 +41,14 @@ public class OrderPanel extends javax.swing.JPanel {
         OrderAnalog = new javax.swing.JFrame();
         lblItemOrder = new javax.swing.JPanel();
         lblFrom = new javax.swing.JLabel();
-        textFieldDate = new javax.swing.JTextField();
+        txtTo = new javax.swing.JTextField();
         lblTo = new javax.swing.JLabel();
-        textFieldDateFrom = new javax.swing.JTextField();
+        txtFrom = new javax.swing.JTextField();
         lblOrder = new javax.swing.JLabel();
         JtableList = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        tblHistory = new javax.swing.JTable();
         pnlGoBack = new javax.swing.JPanel();
         btnGoback = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         tableLists = new javax.swing.JScrollPane();
         tblOrder = new javax.swing.JTable();
         pnlGrandTotal = new javax.swing.JPanel();
@@ -148,24 +148,33 @@ public class OrderPanel extends javax.swing.JPanel {
         lblFrom.setForeground(new java.awt.Color(187, 165, 143));
         lblFrom.setText("From");
 
-        textFieldDate.setBackground(new java.awt.Color(34, 48, 48));
-        textFieldDate.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        txtTo.setBackground(new java.awt.Color(34, 48, 48));
+        txtTo.setBorder(javax.swing.BorderFactory.createEtchedBorder());
 
         lblTo.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblTo.setForeground(new java.awt.Color(187, 165, 143));
         lblTo.setText("To");
 
-        textFieldDateFrom.setBackground(new java.awt.Color(34, 48, 48));
-        textFieldDateFrom.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        txtFrom.setBackground(new java.awt.Color(34, 48, 48));
+        txtFrom.setForeground(new java.awt.Color(255, 255, 255));
+        txtFrom.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        txtFrom.setCaretColor(new java.awt.Color(255, 255, 255));
+        txtFrom.setDisabledTextColor(new java.awt.Color(255, 255, 255));
+        txtFrom.setSelectionColor(new java.awt.Color(255, 255, 255));
+        txtFrom.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtFromActionPerformed(evt);
+            }
+        });
 
         lblOrder.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblOrder.setForeground(new java.awt.Color(187, 165, 143));
         lblOrder.setText("Orders");
 
-        jTable1.setBackground(new java.awt.Color(34, 48, 48));
-        jTable1.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
-        jTable1.setForeground(new java.awt.Color(187, 165, 143));
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        tblHistory.setBackground(new java.awt.Color(34, 48, 48));
+        tblHistory.setBorder(javax.swing.BorderFactory.createTitledBorder(""));
+        tblHistory.setForeground(new java.awt.Color(187, 165, 143));
+        tblHistory.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null},
                 {null, null, null},
@@ -280,11 +289,11 @@ public class OrderPanel extends javax.swing.JPanel {
                 return canEdit [columnIndex];
             }
         });
-        JtableList.setViewportView(jTable1);
-        if (jTable1.getColumnModel().getColumnCount() > 0) {
-            jTable1.getColumnModel().getColumn(0).setResizable(false);
-            jTable1.getColumnModel().getColumn(1).setResizable(false);
-            jTable1.getColumnModel().getColumn(2).setResizable(false);
+        JtableList.setViewportView(tblHistory);
+        if (tblHistory.getColumnModel().getColumnCount() > 0) {
+            tblHistory.getColumnModel().getColumn(0).setResizable(false);
+            tblHistory.getColumnModel().getColumn(1).setResizable(false);
+            tblHistory.getColumnModel().getColumn(2).setResizable(false);
         }
 
         pnlGoBack.setBackground(new java.awt.Color(34, 48, 48));
@@ -329,11 +338,11 @@ public class OrderPanel extends javax.swing.JPanel {
                             .addGroup(lblItemOrderLayout.createSequentialGroup()
                                 .addComponent(lblFrom)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(textFieldDateFrom, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtFrom, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(lblTo)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(textFieldDate, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(txtTo, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(lblOrder, javax.swing.GroupLayout.PREFERRED_SIZE, 60, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(lblItemOrderLayout.createSequentialGroup()
                         .addGap(6, 6, 6)
@@ -346,9 +355,9 @@ public class OrderPanel extends javax.swing.JPanel {
                 .addGap(15, 15, 15)
                 .addGroup(lblItemOrderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblFrom)
-                    .addComponent(textFieldDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtTo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblTo)
-                    .addComponent(textFieldDateFrom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtFrom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(lblOrder)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -372,8 +381,6 @@ public class OrderPanel extends javax.swing.JPanel {
             OrderAnalogLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(lblItemOrder, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
-
-        jLabel5.setText("jLabel5");
 
         setBackground(new java.awt.Color(46, 63, 63));
         setPreferredSize(new java.awt.Dimension(800, 510));
@@ -770,11 +777,45 @@ public class OrderPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnSave6MouseClicked
 
     private void btnConfirmMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnConfirmMouseClicked
-        OrderAnalog.setSize(608, 350);
-        OrderAnalog.setLocationRelativeTo(null);
-        OrderAnalog.setAlwaysOnTop(true);
-        OrderAnalog.setVisible(true);
-        OrderAnalog.setResizable(false);
+// 1. Get the model of the order table (the table on the Order screen)
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) tblOrder.getModel();
+
+    // 2. Add up the Total price column (column 3)
+    double grandTotal = 0;
+    for (int i = 0; i < model.getRowCount(); i++) {
+        grandTotal += Double.parseDouble(model.getValueAt(i, 3).toString());
+    }
+
+    // 3. Stop if there is nothing to order
+    if (model.getRowCount() == 0 || grandTotal <= 0) {
+        javax.swing.JOptionPane.showMessageDialog(this, "No items to order.");
+        return;
+    }
+
+    // 4. Date and status
+    String date = java.time.LocalDate.now().toString();
+    String status = "Completed";
+
+    // 5. Save to history
+    Functions.HistoryStore.insert(new Functions.HistoryRecord(date, grandTotal, status));
+
+    // 6. Add a row to the table inside the Order Analog window
+    javax.swing.table.DefaultTableModel histModel =
+        (javax.swing.table.DefaultTableModel) tblHistory.getModel();
+    histModel.addRow(new Object[]{
+        date,
+        String.format("%.2f", grandTotal),
+        status
+    });
+
+    // 7. Show the Order Analog window
+    OrderAnalog.pack();
+    OrderAnalog.setLocationRelativeTo(this);
+    OrderAnalog.setVisible(true);
+
+    // 8. Clear the order table last
+    model.setRowCount(0);
     }//GEN-LAST:event_btnConfirmMouseClicked
 
     private void btnGobackMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGobackMouseClicked
@@ -782,6 +823,7 @@ public class OrderPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_btnGobackMouseClicked
 
     private void btnSave6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSave6ActionPerformed
+
         String name = txtProductName.getText().trim();
         int qty = ((Number) qtySelect.getValue()).intValue();
 
@@ -796,6 +838,13 @@ public class OrderPanel extends javax.swing.JPanel {
                 txtCost.setText(String.valueOf(cost));
                 txtLineTotal.setText(String.valueOf(cost * qty));
 
+                txtSearch.setText("");
+                txtProductName.setText("");
+                txtQty.setText("");
+                txtCost.setText("");
+                txtLineTotal.setText("");
+                currentProduct = null;
+                qtySelect.setValue(1);
                 QtyFrame.dispose();
                 return;
             }
@@ -805,6 +854,10 @@ public class OrderPanel extends javax.swing.JPanel {
                 "Search a product and choose a quantity first.");
 
     }//GEN-LAST:event_btnSave6ActionPerformed
+
+    private void txtFromActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFromActionPerformed
+        Functions.HistoryStore.search(txtFrom.getText().trim(), txtTo.getText().trim());
+    }//GEN-LAST:event_txtFromActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -818,8 +871,6 @@ public class OrderPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JTable jTable1;
     private javax.swing.JLabel lblFrom;
     private javax.swing.JLabel lblGrandTotal;
     private javax.swing.JPanel lblItemOrder;
@@ -835,26 +886,30 @@ public class OrderPanel extends javax.swing.JPanel {
     private javax.swing.JPanel pnlProductQty;
     private javax.swing.JSpinner qtySelect;
     private javax.swing.JScrollPane tableLists;
+    private javax.swing.JTable tblHistory;
     private javax.swing.JTable tblOrder;
-    private javax.swing.JTextField textFieldDate;
-    private javax.swing.JTextField textFieldDateFrom;
     private javax.swing.JTextField txtCost;
+    private javax.swing.JTextField txtFrom;
     private javax.swing.JTextField txtLineTotal;
     private javax.swing.JTextField txtProductName;
     private javax.swing.JTextField txtQty;
     private javax.swing.JTextField txtSearch;
+    private javax.swing.JTextField txtTo;
     // End of variables declaration//GEN-END:variables
 
     private void updateGrandTotal() {
+        javax.swing.table.DefaultTableModel model
+                = (javax.swing.table.DefaultTableModel) tblOrder.getModel();
         double total = 0;
-
-        for (int i = 0; i < tblOrder.getRowCount(); i++) {
-            Object value = tblOrder.getValueAt(i, 3);   // Total price column
-            if (value != null) {
-                total += Double.parseDouble(value.toString());
+        for (int i = 0; i < model.getRowCount(); i++) {
+            Object v = model.getValueAt(i, 3);
+            if (v != null) {
+                try {
+                    total += Double.parseDouble(v.toString());
+                } catch (NumberFormatException e) {
+                }
             }
         }
-
-        lblGrandTotal.setText(String.format("Grand Total: ₱%.2f", total));
+        lblGrandTotal.setText("Grand Total: ₱" + String.format("%.2f", total));
     }
 }
