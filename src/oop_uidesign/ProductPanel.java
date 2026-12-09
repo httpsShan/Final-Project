@@ -2,11 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package oop_uidesign;
+package oop.pkgfinal;
 
 import FunctionsProduct.*;
-import javax.swing.SwingUtilities;
-import oop_uidesign.OrderManagement;
 
 ;
 
@@ -395,9 +393,9 @@ public class ProductPanel extends javax.swing.JPanel {
                 .addComponent(labelProductList)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnAddProduct2)
-                .addContainerGap(49, Short.MAX_VALUE))
+                .addContainerGap(61, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -463,12 +461,11 @@ public class ProductPanel extends javax.swing.JPanel {
                 refreshTable();
             }
         }
-         
     }//GEN-LAST:event_tblProductsMouseClicked
 
     private void btnAddProduct2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddProduct2ActionPerformed
         int ok = javax.swing.JOptionPane.showConfirmDialog(this,
-                "Clear all products from the list?", "ADD PRODUCT TO ORDER",
+                "Confirm order?", "Proceed to order",
                 javax.swing.JOptionPane.YES_NO_OPTION);
 
         if (ok == javax.swing.JOptionPane.YES_OPTION) {
@@ -478,28 +475,6 @@ public class ProductPanel extends javax.swing.JPanel {
             ProductFile.save(products);
             refreshTable();
         }
-        if (tblProducts.isEditing()) tblProducts.getCellEditor().stopCellEditing();
-
-    Functions.OrderCart.model.setRowCount(0);
-
-    for (int i = 0; i < tblProducts.getRowCount(); i++) {
-        String name = String.valueOf(tblProducts.getValueAt(i, 1));
-        String qtyText = String.valueOf(tblProducts.getValueAt(i, 4)).trim();
-
-        if (!qtyText.matches("[1-9]\\d{0,5}")) continue;   // skip blank or 0
-
-        double price = Double.parseDouble(String.valueOf(tblProducts.getValueAt(i, 2)));
-        int qty = Integer.parseInt(qtyText);
-
-        Functions.OrderCart.model.addRow(new Object[]{name, price, qty, price * qty});
-    }
-
-    if (Functions.OrderCart.model.getRowCount() == 0) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Enter a Stock Qty first.");
-        return;
-    }
-    
-    ((OrderManagement) SwingUtilities.getWindowAncestor(this)).openOrderPage();
     }//GEN-LAST:event_btnAddProduct2ActionPerformed
 
 
