@@ -10,7 +10,6 @@ import FunctionsProduct.*;
 
 public class ProductPanel extends javax.swing.JPanel {
 
-   
     private final ProductList products = new ProductList();
 
     public ProductPanel() {
@@ -20,7 +19,6 @@ public class ProductPanel extends javax.swing.JPanel {
         refreshTable();
     }
 
-    
     private void setupTable() {
         javax.swing.table.DefaultTableCellRenderer headerCenter
                 = (javax.swing.table.DefaultTableCellRenderer) tblProducts.getTableHeader().getDefaultRenderer();
@@ -48,7 +46,6 @@ public class ProductPanel extends javax.swing.JPanel {
         tblProducts.setForeground(java.awt.Color.WHITE);
         tblProducts.setFillsViewportHeight(true);
     }
-
 
     private void refreshTable() {
         if (tblProducts.isEditing()) {
@@ -366,7 +363,7 @@ public class ProductPanel extends javax.swing.JPanel {
         btnAddProduct2.setBackground(new java.awt.Color(187, 165, 143));
         btnAddProduct2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btnAddProduct2.setForeground(new java.awt.Color(0, 0, 0));
-        btnAddProduct2.setText("Add Product");
+        btnAddProduct2.setText("ADD TO ORDER");
         btnAddProduct2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAddProduct2ActionPerformed(evt);
@@ -427,9 +424,9 @@ public class ProductPanel extends javax.swing.JPanel {
                 return;
             }
 
-            Product p = products.find(name);      
+            Product p = products.find(name);
             if (p != null) {
-                p.setStock(p.getStock() + 1);     
+                p.setStock(p.getStock() + 1);
             } else {
                 products.add(new Product(name, price));
             }
@@ -467,7 +464,17 @@ public class ProductPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_tblProductsMouseClicked
 
     private void btnAddProduct2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddProduct2ActionPerformed
-        // TODO add your handling code here:
+        int ok = javax.swing.JOptionPane.showConfirmDialog(this,
+                "Clear all products from the list?", "ADD PRODUCT TO ORDER",
+                javax.swing.JOptionPane.YES_NO_OPTION);
+
+        if (ok == javax.swing.JOptionPane.YES_OPTION) {
+            while (products.size() > 0) {
+                products.remove(products.get(0));
+            }
+            ProductFile.save(products);
+            refreshTable();
+        }
     }//GEN-LAST:event_btnAddProduct2ActionPerformed
 
 

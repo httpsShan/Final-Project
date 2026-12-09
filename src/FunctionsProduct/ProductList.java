@@ -63,6 +63,12 @@ public class ProductList {
             prev = cur;
         }
     }
+            public void clear() {
+        head = null;
+        tail = null;
+        size = 0;
+    
+    }
 
     public int size() {
         return size;
